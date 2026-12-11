@@ -14,7 +14,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PRIVACY_SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "floelings" / "docs" / "16-gizlilik.md"
 EMAIL = "floelings.info@gmail.com"
-CSS_VERSION = "2"  # style.css, ice.js ya da game.js değişince bir artır (Pages önbelleği 10 dk)
+CSS_VERSION = "3"  # style.css, ice.js ya da game.js değişince bir artır (Pages önbelleği 10 dk)
 YEAR = "2026"
 
 # ---------------------------------------------------------------- metinler
@@ -72,7 +72,7 @@ GUIDE = {
     "en": {
         "title": "How to play Floelings",
         "description": "The rules of Floelings: hop, collect chicks, mind the melt, aim for the middle and reach the next level.",
-        "h1": "How to play", "next": "Next", "play": "Let's play!", "page": "Lesson",
+        "h1": "How to play", "prev": "Back", "next": "Next", "play": "Let's play!", "page": "Lesson",
         "steps": [
             ("hop", "#2b6f9c", "Pull back, aim, let go", "Drag anywhere on the screen to pull back. The dotted line shows where you'll land. Pull farther to hop farther."),
             ("chicks", "#8793a6", "Collect the chicks", "Land on a floe with chicks and they hop into your basket. Each chick is worth 5 points, and every 4 chicks raise your multiplier."),
@@ -95,7 +95,7 @@ GUIDE = {
     "tr": {
         "title": "Floelings nasıl oynanır",
         "description": "Floelings'in kuralları: zıpla, yavruları topla, erimeye dikkat et, ortayı hedefle ve sonraki seviyeye geç.",
-        "h1": "Nasıl oynanır", "next": "İleri", "play": "Hadi oyna!", "page": "Ders",
+        "h1": "Nasıl oynanır", "prev": "Geri", "next": "İleri", "play": "Hadi oyna!", "page": "Ders",
         "steps": [
             ("hop", "#2b6f9c", "Geri çek, nişan al, bırak", "Ekranın herhangi bir yerinden parmağını geri çek. Noktalı çizgi ineceğin yeri gösterir. Ne kadar çok çekersen o kadar uzağa zıplarsın."),
             ("chicks", "#8793a6", "Yavruları topla", "Yavrulu buza inince yavrular sırtındaki sepete atlar. Her yavru 5 puan; her 4 yavru çarpanını bir artırır."),
@@ -300,6 +300,7 @@ _S = 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round
 _HEART = "M12 21.2C5 16 1.5 12.2 1.5 7.9 1.5 4.6 4 2.2 7 2.2c2 0 3.9 1.1 5 3 1.1-1.9 3-3 5-3 3 0 5.5 2.4 5.5 5.7 0 4.3-3.5 8.1-10.5 13.3Z"
 ICONS = {
     "play": '<path d="M5 3.6c0-1.6 1.700-2.500 3.100-1.700l13 8.100c1.300.8 1.300 2.700 0 3.500l-13 8.100C6.700 22.500 5 21.500 5 20Z"/>',
+    "prev": f'<path d="M21 12H4M11 5l-7 7 7 7" {_S}/>',
     "next": f'<path d="M3 12h17M13 5l7 7-7 7" {_S}/>',
     "question": '<path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm-1.300 12.800c0-3.100 3-3.200 3-5.200 0-1-.7-1.600-1.800-1.600s-1.800.6-2.100 1.700l-2.300-.6C8 6 9.700 4.700 12 4.700c2.500 0 4.300 1.500 4.300 3.800 0 3.200-3.100 3.400-3.100 5.300Zm1.300 5a1.600 1.600 0 1 1 0-3.200 1.600 1.600 0 0 1 0 3.200Z"/>',
     "hop": f'<path d="M9 13V5.500a1.800 1.800 0 0 1 3.600 0V11l5.400 1.200c1.500.3 2.500 1.600 2.300 3.100l-.6 4c-.2 1.600-1.500 2.700-3.100 2.700h-4c-1 0-2-.5-2.600-1.300L6 15.500c-1-1.600.8-3.200 2.200-2Z"/><path d="M3 8.500a7.500 7.500 0 0 1 4-6.500M14.500 2c2 .8 3.500 2.600 4 4.800" {_S}/>',
@@ -457,7 +458,7 @@ def build_guide(lang: str) -> str:
 {pages}
     </div>
     <div class="dots">{dots}</div>
-    <div class="next-row"><a class="ice-btn large next" href="./"><span class="face"><span class="a"><span>{esc(t['next'])}</span>{icon("next")}</span><span class="b">{icon("play")}<span>{esc(t['play'])}</span></span></span></a></div>
+    <div class="next-row"><button type="button" class="ice-btn large prev" aria-label="{esc(t['prev'])}"><span class="face">{icon("prev")}</span></button><a class="ice-btn large next" href="./"><span class="face"><span class="a"><span>{esc(t['next'])}</span>{icon("next")}</span><span class="b">{icon("play")}<span>{esc(t['play'])}</span></span></span></a></div>
     <div class="tips"><div class="rise">{tips_panel}</div></div>
   </main>"""
     return page(lang, "guide.html", t["title"], t["description"], main, game=True)

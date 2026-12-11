@@ -137,11 +137,12 @@
   // ------------------------------------------------------------ nasıl oynanır: kaydırmalı sayfalar
   const pager = document.querySelector(".pager");
   if (pager) {
-    const pages = [...pager.children], dots = [...document.querySelectorAll(".dots button")], next = document.querySelector(".next");
+    const pages = [...pager.children], dots = [...document.querySelectorAll(".dots button")], next = document.querySelector(".next"), prev = document.querySelector(".prev");
     let page = 0;
     const show = (i) => {
       page = i;
       dots.forEach((d, n) => (n === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+      prev.disabled = i === 0;
       next.classList.toggle("last", i === pages.length - 1);
     };
     const go = (i, smooth = true) => pager.scrollTo({ left: i * pager.clientWidth, behavior: smooth && !calm ? "smooth" : "instant" });
@@ -151,6 +152,7 @@
       if (i !== page) show(i);
     }, { passive: true });
     dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+    prev.addEventListener("click", () => go(clampPage(page - 1)));
     next.addEventListener("click", (e) => { if (page < pages.length - 1) { e.preventDefault(); go(page + 1); } });
     addEventListener("keydown", (e) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];

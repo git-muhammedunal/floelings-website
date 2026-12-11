@@ -136,8 +136,13 @@ a.ice-btn:active .ice-fill { fill: var(--ice-melting); }
 .dots button { width: 22px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .dots button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: #fff; opacity: .4; transition: opacity .2s; }
 .dots button[aria-current]::before { opacity: 1; }
-.next-row { display: none; padding: 0 32px 34px; text-align: center; }
-.js .dots { display: flex; } .js .next-row { display: block; }
+.next-row { display: none; justify-content: center; gap: 22px; padding: 0 20px 34px; }
+.js .dots { display: flex; } .js .next-row { display: flex; }
+.next-row .next { flex: 0 1 340px; min-width: 0; }
+.next-row .next .face { padding-inline: 12px; }
+.next-row .prev { flex: none; width: auto; transition: opacity .2s; }
+.next-row .prev .face { padding-inline: 20px; min-height: calc(1.25em + 40px); }
+.next-row .prev:disabled { opacity: .45; pointer-events: none; }
 .next .b, .next.last .a { display: none; }
 .next.last .b { display: inline-flex; }
 .next .a, .next .b { align-items: center; gap: 9px; }

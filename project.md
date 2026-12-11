@@ -19,7 +19,7 @@ eksiksiz tutulur; her değişiklik aynı turda buraya işlenir.
 | Nasıl oynanır | `…/guide.html` | `…/tr/guide.html` |
 
 - `.nojekyll`: Jekyll kapalı, dosyalar olduğu gibi sunulur.
-- Önbellek: Pages `max-age=600` verir. `style.css`, `ice.js`, `game.js` bağlantılarında ortak sürüm eki var (`?v=2`); biri değişince `tools/build.py`'deki
+- Önbellek: Pages `max-age=600` verir. `style.css`, `ice.js`, `game.js` bağlantılarında ortak sürüm eki var (`?v=3`); biri değişince `tools/build.py`'deki
   `CSS_VERSION` bir artırılır ve betik çalıştırılır. Tarayıcıda eski görünürse ⌘⇧R.
 - Derleme sunucusu yok; düz HTML + tek CSS + iki JS. Push sonrası Pages 1–2 dakikada güncellenir.
 
@@ -69,7 +69,8 @@ tools/build.py              site üretici
   saati/trambolin sırayla döner); üçlü levha (Game Center; ücretsiz/adil/internetsiz; gereksinimler); penguenli "New to Floelings?" levhası.
   Sekme başlığı "Floelings: Hop before the ice sinks" / "Floelings: Buz batmadan zıpla".
 - **Nasıl oynanır:** oyundaki How to play ekranının aynısı: dokuz kaydırmalı sayfa, her birinde oyundaki canlı demo + buz levhada simge,
-  başlık, metin; altta sayfa noktaları ve "Next →" / "İleri →" buz düğmesi, son sayfada "Let's play!" / "Hadi oyna!" (şimdilik ana
+  başlık, metin; altta sayfa noktaları ve "Next →" / "İleri →" buz düğmesi, solunda yalnız ok simgeli buz geri düğmesi "←"
+  (erişilebilirlik adı "Back" / "Geri"; ilk sayfada soluk ve pasif), son sayfada ileri düğmesi "Let's play!" / "Hadi oyna!" (şimdilik ana
   sayfaya gider; yayından sonra App Store'a bağlanır). Klavyede sol/sağ ok da geçer. Simge renkleri `HowToPlayLesson.tint` ile aynı.
   Altında "Good to know" levhası (süre yok, ilk buz ilk dokunuşa dek erimez, duraklatma, ses/titreşim).
 - **Destek:** e-posta kutusu + 10 soru (ücretsiz mi, Pro, geri yükleme, internet, cihazlar, sıralama, meydan okuma, ses/titreşim,
@@ -113,6 +114,7 @@ Site oyunun dünyasında geçer; tek görünüm vardır (koyu/açık ayrımı yo
 
 ## Karar kaydı
 
+- **11 Ara 2026:** nasıl oynanır sayfasına geri düğmesi eklendi (kullanıcı: yalnız Next vardı, öncekine dönülemiyordu).
 - **11 Ara 2026:** site oyunun tasarımına geçti, nasıl oynanır sayfası oyundaki ekranların aynısı oldu (kullanıcı kararı). Demolar video
   değil canvas: her boyutta net, küçük, iki dilde yazılı. Kaldırıldı: beyaz/koyu sade görünüm, numaralı ders listesi, düz kartlar.
 - **11 Ara 2026:** site kuruldu (kullanıcı: "talkty-website gibi floelings-website"). İngilizce + Türkçe (kullanıcı kararı; oyun dünya
