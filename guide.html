@@ -11,9 +11,18 @@
   <meta name="theme-color" content="#26386b">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/style.css?v=1">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+  <script src="assets/ice.js?v=2" defer></script>
+  <script src="assets/game.js?v=2" defer></script>
 </head>
 <body>
+  <div class="world" aria-hidden="true">
+    <div class="sky">
+      <svg class="mountains" viewBox="0 0 1024 70"><path d="M-1400 70L-900 34L-640 62L-400 70L-180 20L-60 60L98 14L185 46L274 0L365 70ZM675 70L768 16L848 48L940 22L1090 58L1210 12L1420 70L1660 30L1920 64L2420 70Z" fill="#8fa9bf" fill-opacity=".75"/></svg>
+      <div class="sun"></div>
+    </div>
+    <div class="sea"><canvas class="waves"></canvas><div class="glints"><i style="--x:8;--y:4svh;--w:52;--p:0.6"></i><i style="--x:78;--y:5svh;--w:46;--p:0.6"></i><i style="--x:16;--y:10svh;--w:34;--p:0.2"></i><i style="--x:86;--y:12svh;--w:30;--p:0.2"></i><i style="--x:5;--y:36svh;--w:44;--p:0.5"></i><i style="--x:70;--y:38svh;--w:56;--p:0"></i><i style="--x:30;--y:45svh;--w:38;--p:0"></i><i style="--x:82;--y:50svh;--w:42;--p:0.4"></i><i style="--x:10;--y:52svh;--w:50;--p:0"></i><i style="--x:90;--y:82svh;--w:44;--p:0"></i><i style="--x:4;--y:100svh;--w:52;--p:0.8"></i><i style="--x:60;--y:124svh;--w:40;--p:0"></i><i style="--x:93;--y:150svh;--w:50;--p:0.1"></i><i style="--x:3;--y:176svh;--w:36;--p:0.1"></i><i style="--x:48;--y:205svh;--w:46;--p:0.6"></i><i style="--x:88;--y:236svh;--w:40;--p:0.6"></i><i style="--x:7;--y:260svh;--w:50;--p:0.9"></i></div></div>
+  </div>
   <nav class="nav">
     <div class="wrap">
       <a class="brand" href="./"><img src="assets/logo.png" alt=""><span>Floelings</span></a>
@@ -22,33 +31,35 @@
         <li><a href="guide.html" aria-current="page">How to play</a></li>
         <li><a href="support.html">Support</a></li>
         <li><a href="privacy.html">Privacy</a></li>
-        <li><a class="lang" href="tr/guide.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></li>
+        <li><a class="ice-btn compact" href="tr/guide.html" hreflang="tr" lang="tr" title="Türkçe"><span class="face"><span>TR</span></span></a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="wrap doc">
-    <h1>How to play</h1>
-    <p class="meta">The same nine lessons you find in the game with the How to play button.</p>
-    <ol class="steps">
-      <li style="--tint: #ff9f2e"><h3>Pull back, aim, let go</h3><p>Drag anywhere on the screen to pull back. The dotted line shows where you'll land. Pull farther to hop farther.</p></li>
-      <li style="--tint: #8d9dae"><h3>Collect the chicks</h3><p>Land on a floe with chicks and they hop into your basket. Each chick is worth 5 points, and every 4 chicks raise your multiplier.</p></li>
-      <li style="--tint: #4f9cc2"><h3>Chicks are heavy</h3><p>A floe starts melting once you land on it. The more chicks you carry, the faster it melts. Hop before it sinks!</p></li>
-      <li style="--tint: #ffb547"><h3>Aim for the middle</h3><p>Land dead center for Perfect (×3), close to it for Good (×2). The edge still counts, but only ×1.</p></li>
-      <li style="--tint: #ff7a59"><h3>Watch your lives</h3><p>Miss a floe or stay on a sinking one and you fall in. You lose a life and a chick, then swim on to the next floe. When all three lives are gone, the game ends.</p></li>
-      <li style="--tint: #b89f78"><h3>Mind the polar bear</h3><p>Some floes have a polar bear. Land there and it shoves you into the sea. There's always another floe you can reach with the same hop.</p></li>
-      <li style="--tint: #ff7a59"><h3>Win back a life</h3><p>When you've lost a life, a heart waits on a tiny, swaying floe. Land on it to win the life back.</p></li>
-      <li style="--tint: #5fb8dc"><h3>Hourglass: slow melt</h3><p>Land on an hourglass and every floe melts much slower for 6 seconds.</p></li>
-      <li style="--tint: #6fae2e"><h3>Trampoline: next level</h3><p>Every level ends with a trampoline floe that never melts. Stand on it and your aim line turns green: jump the long gap to the next level. Without the trampoline you can't make it.</p></li>
-    </ol>
-
-    <h2>Good to know</h2>
-    <ul>
-      <li>There is no time limit. The game lasts until your three lives are gone.</li>
-      <li>The first floe doesn't melt until your first touch, so take your time.</li>
-      <li>You can pause any time with the button at the top right. The game also pauses by itself when you leave the app.</li>
-      <li>Sound and vibration can be turned off on the start screen.</li>
-    </ul>
+  <main class="page">
+    <h1 class="wordmark" style="--ww: 318px" aria-label="How to play"><svg aria-hidden="true" viewBox="0 0 318 61">
+      <defs>
+        <text id="wm" x="159" y="44" font-size="44" letter-spacing="0.44" text-anchor="middle"><tspan dy="0.00">H</tspan><tspan dy="-1.32">o</tspan><tspan dy="2.20">w</tspan><tspan dy="-2.64">&#160;</tspan><tspan dy="1.76">t</tspan><tspan dy="0.00">o</tspan><tspan dy="-1.32">&#160;</tspan><tspan dy="2.20">p</tspan><tspan dy="-2.64">l</tspan><tspan dy="1.76">a</tspan><tspan dy="0.00">y</tspan></text>
+        <linearGradient id="wmG" gradientUnits="userSpaceOnUse" x1="0" y1="2.2" x2="0" y2="54.56"><stop offset=".2" stop-color="#fff"/><stop offset=".54" stop-color="#eef8fc"/><stop offset=".56" stop-color="#bde5f4"/><stop offset=".95" stop-color="#7fd0f0"/></linearGradient>
+        <clipPath id="wmC"><use href="#wm"/></clipPath>
+      </defs>
+      <use href="#wm" y="7" fill="#0c3256"/><use href="#wm" y="5" fill="#63adc9"/><use href="#wm" y="4" fill="#63adc9"/><use href="#wm" y="3" fill="#63adc9"/><use href="#wm" y="2" fill="#7fc1dc"/><use href="#wm" y="1" fill="#7fc1dc"/><use href="#wm" fill="url(#wmG)"/>
+      <path clip-path="url(#wmC)" d="M31.8 12.7L38.7 21.0L33.2 26.3L40.0 33.6M131.7 23.1L138.5 29.4L133.0 34.7L139.9 41.5M213.7 25.8L209.6 31.5L216.4 36.8L212.3 43.0M279.3 22.1L275.2 28.4L282.1 33.6" fill="none" stroke="#5fa9cc" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></h1>
+    <div class="pager" tabindex="0">
+      <section class="lesson" style="--tint: #2b6f9c"><div><div class="demo" aria-hidden="true"><canvas data-lesson="hop" width="720" height="480"></canvas></div><div class="ice-panel "><div class="panel-in"><h2><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9 13V5.500a1.800 1.800 0 0 1 3.600 0V11l5.400 1.200c1.500.3 2.500 1.600 2.300 3.100l-.6 4c-.2 1.600-1.500 2.700-3.100 2.700h-4c-1 0-2-.5-2.600-1.300L6 15.500c-1-1.600.8-3.200 2.200-2Z"/><path d="M3 8.500a7.500 7.500 0 0 1 4-6.500M14.500 2c2 .8 3.500 2.600 4 4.800" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pull back, aim, let go</span></h2><p>Drag anywhere on the screen to pull back. The dotted line shows where you'll land. Pull farther to hop farther.</p></div></div></div></section>
+      <section class="lesson" style="--tint: #8793a6"><div><div class="demo" aria-hidden="true"><canvas data-lesson="chicks" width="720" height="480"></canvas></div><div class="ice-panel "><div class="panel-in"><h2><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 3c5 0 8.500 4 8.500 9.500S17 22 12 22s-8.500-4-8.500-9.500S7 3 12 3ZM8.700 9a1.600 1.600 0 1 0 0 3.200 1.600 1.600 0 0 0 0-3.200Zm6.600 0a1.600 1.600 0 1 0 0 3.200 1.600 1.600 0 0 0 0-3.200ZM12 11.800l-2.300 1.500L12 16.500l2.300-3.200ZM11 .5h2L12.600 4h-1.200Z"/></svg><span>Collect the chicks</span></h2><p>Land on a floe with chicks and they hop into your basket. Each chick is worth 5 points, and every 4 chicks raise your multiplier.</p></div></div></div></section>
+      <section class="lesson" style="--tint: #4c9cc4"><div><div class="demo" aria-hidden="true"><canvas data-lesson="melt" width="720" height="480"></canvas></div><div class="ice-panel "><div class="panel-in"><h2><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.500c4 5 7.500 9 7.500 13.200a7.500 7.500 0 0 1-15 0C4.500 10.500 8 6.500 12 1.500Z"/></svg><span>Chicks are heavy</span></h2><p>A floe starts melting once you land on it. The more chicks you carry, the faster it melts. Hop before it sinks!</p></div></div></div></section>
+      <section class="lesson" style="--tint: #2b6f9c"><div><div class="demo" aria-hidden="true"><canvas data-lesson="aim" width="720" height="480"></canvas></div><div class="ice-panel "><div class="panel-in"><h2><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7.500" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 1.500v6M12 16.500v6M1.500 12h6M16.500 12h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aim for the middle</span></h2><p>Land dead center for Perfect (×3), close to it for Good (×2). The edge still counts, but only ×1.</p></div></div></div></section>
+      <section class="lesson" style="--tint: #ff7a59"><div><div class="demo" aria-hidden="true"><canvas data-lesson="fall" width="720" height="480"></canvas></div><div class="ice-panel "><div class="panel-in"><h2><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.2C5 16 1.5 12.2 1.5 7.9 1.5 4.6 4 2.2 7 2.2c2 0 3.9 1.1 5 3 1.1-1.9 3-3 5-3 3 0 5.5 2.4 5.5 5.7 0 4.3-3.5 8.1-10.5 13.3Z"/><path d="M2 2l20 20" stroke="#fff" stroke-width="6"/><path d="M2 2l20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Watch your lives</span></h2><p>Miss a floe or stay on a sinking one and you fall in. You lose a life and a chick, then swim on to the next floe. When all three lives are gone, the game ends.</p></div></div></div></section>
+      <section class="lesson" style="--tint: #ff7a59"><div><div class="demo" aria-hidden="true"><canvas data-lesson="bear" width="720" height="480"></canvas></div><div class="ice-panel "><div class="panel-in"><h2><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4.200" cy="11" rx="2.500" ry="3.300"/><ellipse cx="9" cy="5.500" rx="2.500" ry="3.500"/><ellipse cx="15" cy="5.500" rx="2.500" ry="3.500"/><ellipse cx="19.800" cy="11" rx="2.500" ry="3.300"/><path d="M12 11c3 0 6.500 4.500 6.500 7.500 0 2-1.500 3-3 3-1.300 0-2.300-.6-3.500-.6s-2.200.6-3.500.6c-1.500 0-3-1-3-3C5.500 15.500 9 11 12 11Z"/></svg><span>Mind the polar bear</span></h2><p>Some floes have a polar bear. Land there and it shoves you into the sea. There's always another floe you can reach with the same hop.</p></div></div></div></section>
+      <section class="lesson" style="--tint: #ff7a59"><div><div class="demo" aria-hidden="true"><canvas data-lesson="heart" width="720" height="480"></canvas></div><div class="ice-panel "><div class="panel-in"><h2><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.2C5 16 1.5 12.2 1.5 7.9 1.5 4.6 4 2.2 7 2.2c2 0 3.9 1.1 5 3 1.1-1.9 3-3 5-3 3 0 5.5 2.4 5.5 5.7 0 4.3-3.5 8.1-10.5 13.3Z"/></svg><span>Win back a life</span></h2><p>When you've lost a life, a heart waits on a tiny, swaying floe. Land on it to win the life back.</p></div></div></div></section>
+      <section class="lesson" style="--tint: #5fa9cc"><div><div class="demo" aria-hidden="true"><canvas data-lesson="frost" width="720" height="480"></canvas></div><div class="ice-panel "><div class="panel-in"><h2><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5.500 1.500h13a1.300 1.300 0 0 1 0 2.600h-.6c0 3.700-1.700 6-4 7.900 2.300 1.900 4 4.200 4 7.900h.6a1.300 1.300 0 0 1 0 2.600h-13a1.300 1.300 0 0 1 0-2.600h.6c0-3.700 1.700-6 4-7.900-2.300-1.900-4-4.200-4-7.900h-.6a1.300 1.300 0 0 1 0-2.600ZM8.600 4.300c.1 1.500.5 2.600 1.200 3.600h4.400c.7-1 1.100-2.100 1.200-3.600Z"/></svg><span>Hourglass: slow melt</span></h2><p>Land on an hourglass and every floe melts much slower for 6 seconds.</p></div></div></div></section>
+      <section class="lesson" style="--tint: #6fae2e"><div><div class="demo" aria-hidden="true"><canvas data-lesson="trampoline" width="720" height="480"></canvas></div><div class="ice-panel "><div class="panel-in"><h2><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 4.500 5.500 6-1.900 1.700-2.300-2.500V18h-2.600v-7.300l-2.300 2.500-1.900-1.700Z"/></svg><span>Trampoline: next level</span></h2><p>Every level ends with a trampoline floe that never melts. Stand on it and your aim line turns green: jump the long gap to the next level. Without the trampoline you can't make it.</p></div></div></div></section>
+    </div>
+    <div class="dots"><button type="button" aria-label="Lesson 1"></button><button type="button" aria-label="Lesson 2"></button><button type="button" aria-label="Lesson 3"></button><button type="button" aria-label="Lesson 4"></button><button type="button" aria-label="Lesson 5"></button><button type="button" aria-label="Lesson 6"></button><button type="button" aria-label="Lesson 7"></button><button type="button" aria-label="Lesson 8"></button><button type="button" aria-label="Lesson 9"></button></div>
+    <div class="next-row"><a class="ice-btn large next" href="./"><span class="face"><span class="a"><span>Next</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="b"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.6c0-1.6 1.700-2.500 3.100-1.700l13 8.100c1.300.8 1.300 2.700 0 3.500l-13 8.100C6.700 22.500 5 21.500 5 20Z"/></svg><span>Let's play!</span></span></span></a></div>
+    <div class="tips"><div class="rise"><div class="ice-panel "><div class="panel-in"><h2>Good to know</h2><ul><li>There is no time limit. The game lasts until your three lives are gone.</li><li>The first floe doesn't melt until your first touch, so take your time.</li><li>You can pause any time with the button at the top right. The game also pauses by itself when you leave the app.</li><li>Sound and vibration can be turned off on the start screen.</li></ul></div></div></div></div>
   </main>
 
   <footer>

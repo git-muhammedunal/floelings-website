@@ -11,9 +11,17 @@
   <meta name="theme-color" content="#26386b">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/style.css?v=1">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+  <script src="assets/ice.js?v=2" defer></script>
 </head>
 <body>
+  <div class="world" aria-hidden="true">
+    <div class="sky">
+      <svg class="mountains" viewBox="0 0 1024 70"><path d="M-1400 70L-900 34L-640 62L-400 70L-180 20L-60 60L98 14L185 46L274 0L365 70ZM675 70L768 16L848 48L940 22L1090 58L1210 12L1420 70L1660 30L1920 64L2420 70Z" fill="#8fa9bf" fill-opacity=".75"/></svg>
+      <div class="sun"></div>
+    </div>
+    <div class="sea"><canvas class="waves"></canvas><div class="glints"><i style="--x:8;--y:4svh;--w:52;--p:0.6"></i><i style="--x:78;--y:5svh;--w:46;--p:0.6"></i><i style="--x:16;--y:10svh;--w:34;--p:0.2"></i><i style="--x:86;--y:12svh;--w:30;--p:0.2"></i><i style="--x:5;--y:36svh;--w:44;--p:0.5"></i><i style="--x:70;--y:38svh;--w:56;--p:0"></i><i style="--x:30;--y:45svh;--w:38;--p:0"></i><i style="--x:82;--y:50svh;--w:42;--p:0.4"></i><i style="--x:10;--y:52svh;--w:50;--p:0"></i><i style="--x:90;--y:82svh;--w:44;--p:0"></i><i style="--x:4;--y:100svh;--w:52;--p:0.8"></i><i style="--x:60;--y:124svh;--w:40;--p:0"></i><i style="--x:93;--y:150svh;--w:50;--p:0.1"></i><i style="--x:3;--y:176svh;--w:36;--p:0.1"></i><i style="--x:48;--y:205svh;--w:46;--p:0.6"></i><i style="--x:88;--y:236svh;--w:40;--p:0.6"></i><i style="--x:7;--y:260svh;--w:50;--p:0.9"></i></div></div>
+  </div>
   <nav class="nav">
     <div class="wrap">
       <a class="brand" href="./"><img src="assets/logo.png" alt=""><span>Floelings</span></a>
@@ -22,12 +30,22 @@
         <li><a href="guide.html">How to play</a></li>
         <li><a href="support.html" aria-current="page">Support</a></li>
         <li><a href="privacy.html">Privacy</a></li>
-        <li><a class="lang" href="tr/support.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></li>
+        <li><a class="ice-btn compact" href="tr/support.html" hreflang="tr" lang="tr" title="Türkçe"><span class="face"><span>TR</span></span></a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="wrap doc">
+  <main class="wrap page">
+    <div class="wordmark" style="--ww: 207px" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 207 61">
+      <defs>
+        <text id="wm" x="103.5" y="44" font-size="44" letter-spacing="0.44" text-anchor="middle"><tspan dy="0.00">S</tspan><tspan dy="-1.32">u</tspan><tspan dy="2.20">p</tspan><tspan dy="-2.64">p</tspan><tspan dy="1.76">o</tspan><tspan dy="0.00">r</tspan><tspan dy="-1.32">t</tspan></text>
+        <linearGradient id="wmG" gradientUnits="userSpaceOnUse" x1="0" y1="2.2" x2="0" y2="54.56"><stop offset=".2" stop-color="#fff"/><stop offset=".54" stop-color="#eef8fc"/><stop offset=".56" stop-color="#bde5f4"/><stop offset=".95" stop-color="#7fd0f0"/></linearGradient>
+        <clipPath id="wmC"><use href="#wm"/></clipPath>
+      </defs>
+      <use href="#wm" y="7" fill="#0c3256"/><use href="#wm" y="5" fill="#63adc9"/><use href="#wm" y="4" fill="#63adc9"/><use href="#wm" y="3" fill="#63adc9"/><use href="#wm" y="2" fill="#7fc1dc"/><use href="#wm" y="1" fill="#7fc1dc"/><use href="#wm" fill="url(#wmG)"/>
+      <path clip-path="url(#wmC)" d="M20.7 12.7L25.2 21.0L21.6 26.3L26.1 33.6M85.7 23.1L90.1 29.4L86.6 34.7L91.0 41.5M139.1 25.8L136.4 31.5L140.9 36.8L138.2 43.0M181.8 22.1L179.2 28.4L183.6 33.6" fill="none" stroke="#5fa9cc" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div>
+    <article class="ice-panel sheet"><div class="panel-in">
     <h1>Floelings Support</h1>
     <p class="meta">Questions, ideas or a bug to report? Write to us. The rules are on the <a href="guide.html">How to play</a> page.</p>
 
@@ -68,6 +86,7 @@
       <dt>How do I delete my data?</dt>
       <dd>Floelings has no account; your settings and scores are stored only on your device. Deleting the game deletes them. Details: <a href="privacy.html">Privacy Policy</a>.</dd>
     </dl>
+    </div></article>
   </main>
 
   <footer>

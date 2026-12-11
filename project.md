@@ -19,9 +19,9 @@ eksiksiz tutulur; her değişiklik aynı turda buraya işlenir.
 | Nasıl oynanır | `…/guide.html` | `…/tr/guide.html` |
 
 - `.nojekyll`: Jekyll kapalı, dosyalar olduğu gibi sunulur.
-- Önbellek: Pages `max-age=600` verir. `style.css` bağlantısında sürüm eki var (`?v=1`); CSS değişince `tools/build.py`'deki
+- Önbellek: Pages `max-age=600` verir. `style.css`, `ice.js`, `game.js` bağlantılarında ortak sürüm eki var (`?v=2`); biri değişince `tools/build.py`'deki
   `CSS_VERSION` bir artırılır ve betik çalıştırılır. Tarayıcıda eski görünürse ⌘⇧R.
-- Derleme sunucusu yok; düz HTML + tek CSS. Push sonrası Pages 1–2 dakikada güncellenir.
+- Derleme sunucusu yok; düz HTML + tek CSS + iki JS. Push sonrası Pages 1–2 dakikada güncellenir.
 
 ## Üretim (`tools/build.py`)
 
@@ -49,6 +49,9 @@ python3 -I tools/build.py <yol>/16-gizlilik.md  # başka yerdeki kaynakla
 index.html, guide.html, support.html, privacy.html          İngilizce (üretilir)
 tr/index.html, tr/guide.html, tr/support.html, tr/privacy.html  Türkçe (üretilir)
 assets/style.css            ortak stil (elle yazılır)
+assets/ice.js               buz biçimleri, deniz, belirme, ders sayfa geçişi (elle yazılır)
+assets/game.js              oyunun canlı demoları (elle yazılır)
+assets/game/*.png           oyunun Assets.xcassets'inden birebir: PenguinBody, PenguinFlipper, ChickBody, SplashDrop, WaveGlint
 assets/logo.png             512 px, oyunun AppIcon-Light.png'sinden (sips; köşeler CSS ile yuvarlanır)
 assets/apple-touch-icon.png 180 px, aynı kaynaktan
 assets/favicon.png          64 px, aynı kaynaktan
@@ -59,15 +62,16 @@ tools/build.py              site üretici
 ## İçerik
 
 - **İletişim:** `floelings.info@gmail.com` (kullanıcı kararı, 11 Ara 2026).
-- **Ana sayfa:** alacakaranlık bandında 128 px simge, başlık "Gather your chicks. Mind the melt." / "Yavruları topla. Buza dikkat et."
-  (oyunun ürün cümlesinden, `floelings/project.md` §1), giriş paragrafı (temel ikilem "Bir yavru daha mı, yoksa şimdi mi zıplasan?"),
-  pasif "Coming soon to the App Store" / "Yakında App Store'da" kapsülü (App Store kimliği alınınca gerçek bağlantıyla değişir),
-  altı kart (kontrol; yavru = ödül + yük; ayı/kalp/kum saati/trambolin + hava; Game Center; ücretsiz, adil, internetsiz + tek reklam
-  + Pro; gereksinimler iOS/iPadOS 26, iPhone + iPad, İngilizce + Türkçe) ve nasıl oynanır bağlantı kartı. Sekme başlığı
-  "Floelings: Hop before the ice sinks" / "Floelings: Buz batmadan zıpla".
-- **Nasıl oynanır:** numaralı dokuz ders (renkli numara dairesi, renkler oyundaki öğelerden: turuncu gaga #ff9f2e, yavru #8d9dae,
-  deniz #4f9cc2, altın #ffb547, can #ff7a59, ayı #b89f78, kalp #ff7a59, kum saati #5fb8dc, trambolin #6fae2e) ve "Good to know"
-  (süre yok, ilk buz ilk dokunuşa dek erimez, duraklatma, ses/titreşim).
+- **Ana sayfa:** oyunun başlama ekranı (bkz. Görünüm): buz harflerle "Floelings", "Collect chicks, leap before the ice sinks" /
+  "Yavruları topla, buz batmadan zıpla", altta büyük erimiş buz "Coming soon to the App Store" / "Yakında App Store'da" (tıklanmaz;
+  App Store kimliği alınınca bağlantı olur) ve orta boy buz "How to play". Aşağıda: penguen ve iki yavrunun durduğu levhada "Gather your
+  chicks. Mind the melt." + giriş paragrafı; üç canlı demo + levha (kontrol `hop`; yavru = ödül + yük `chicks`; ayı/kalp/kum
+  saati/trambolin sırayla döner); üçlü levha (Game Center; ücretsiz/adil/internetsiz; gereksinimler); penguenli "New to Floelings?" levhası.
+  Sekme başlığı "Floelings: Hop before the ice sinks" / "Floelings: Buz batmadan zıpla".
+- **Nasıl oynanır:** oyundaki How to play ekranının aynısı: dokuz kaydırmalı sayfa, her birinde oyundaki canlı demo + buz levhada simge,
+  başlık, metin; altta sayfa noktaları ve "Next →" / "İleri →" buz düğmesi, son sayfada "Let's play!" / "Hadi oyna!" (şimdilik ana
+  sayfaya gider; yayından sonra App Store'a bağlanır). Klavyede sol/sağ ok da geçer. Simge renkleri `HowToPlayLesson.tint` ile aynı.
+  Altında "Good to know" levhası (süre yok, ilk buz ilk dokunuşa dek erimez, duraklatma, ses/titreşim).
 - **Destek:** e-posta kutusu + 10 soru (ücretsiz mi, Pro, geri yükleme, internet, cihazlar, sıralama, meydan okuma, ses/titreşim,
   reklam tercihleri, veri silme). Pro fiyatı sitede yazılmaz (ülkeye göre değişir).
 - Mağaza görseli/ekran kaydırıcısı **yok**: tek App Store görseli eski arayüzü (geri sayım, eski puan) gösteriyor; yeni görseller
@@ -75,13 +79,25 @@ tools/build.py              site üretici
 
 ## Görünüm
 
-- Tek sütun, en fazla 760 px; sistem yazı tipi, 17 px gövde; başlıklarda `ui-rounded` (oyunun yuvarlak yazısına yakın).
-- Renkler (açık / koyu, `prefers-color-scheme`): zemin #ffffff / #0b1726, kart #eef6fa / #13263b, metin #1b2433 (penguen) / #eef8fc
-  (buz), ikincil #5b6b7c / #9fb3c6, çizgi #d3e2ec / #23405c, vurgu #2b6f9c (deniz) / #7fd0f0.
-- Ana sayfa giriş bandı tam genişlik, oyun ikonunun paleti: gök #26386b → #5f6f9c → #c98aa6 → #ffd2a6, %72'de ufuk, deniz
-  #4f9cc2 → #2b6f9c → #0c3256; beyaz yazı gölgeli, kapsül yarı saydam beyaz.
-- Yapışkan üst çubuk (52 px, bulanık): simge + "Floelings", sağda Home · How to play · Support · Privacy ve dil düğmesi (TR/EN kapsül,
-  aynı sayfanın öbür diline gider). 520 px altında "Home" gizli; 440 px altında marka yazısı gizli, yalnız simge.
+Site oyunun dünyasında geçer; tek görünüm vardır (koyu/açık ayrımı yok, oyun gibi). Renkler `Palette.swift`'ten.
+
+- **Arka plan** (`world()`, `StartScene.swift`): gök #26386b (%20'ye dek) → #5f8fb8 %50 → #f4b48a %82 → #ffd2a6, dağlar #8fa9bf %75,
+  ufukta güneş #ffc23d ve parıltısı; ufuk ana sayfada 42svh (en az 269 px), diğerlerinde 30svh. Altı sayfa sonuna dek deniz #428eb5 →
+  #2b6f9c → #0c3256; üstünde `SeaMotion` ışık bantları (`canvas.waves`, 8 px hücre, ~30 fps) ve salınan parıltılar.
+- **Ana sayfa girişi** (`StartView.runIntro` süreleri, yalnız CSS): gün doğumu 0 sn, buz 0,35, yavrular 0,75, ad 1,0, düğmeler 1,7; buz
+  ±5 px, 3,4 sn salınır. Buz, penguen, yavru çizimleri ikonun 1024×1024 koordinatlarıyla SVG (`floe_art`, `penguin_art`, `chick_art`).
+- **Buz harfler** (`wordmark()`, `IceWordmark`): ana sayfada 60, diğerlerinde 44 punto. **Buz levha ve düğme** (`assets/ice.js`): `IcePanel`
+  ve `IceButtonStyle` biçimleri aynı tohumlarla SVG çizilir; JS yoksa yuvarlak köşeli düz buz görünür. Basılınca düğme suya gömülür.
+- **Canlı demolar** (`assets/game.js`): `HowToPlayScene.swift`'in canvas karşılığı; küçük bir SpriteKit benzeri düğüm/eylem motoru, aynı
+  düğümler, ölçüler, süreler. `<canvas data-lesson="hop">`; boşlukla ayrılan dersler sırayla oynar. Yalnız görünen demo çalışır, her
+  görünüşte baştan başlar. **Oyunda ders sahnesi, düğüm ya da palet değişirse burada da elle güncellenir.** SF Symbols web'de
+  kullanılamadığı için kalp, kum saati, el ve başlık simgeleri kendi çizimimizdir. Puan yazısı pencereden taşmasın diye içeri kaydırılır.
+- Levhalar sayfa kaydıkça sudan çıkar gibi belirir. "Hareketi azalt" açıkken giriş, belirme, dalga ve bekleme hareketleri durur; ders
+  demoları oyundaki gibi oynar.
+- Yazı tipi yuvarlak (`ui-rounded`, sonra Arial Rounded); içerik en fazla 1000 px, metin sayfaları (destek, gizlilik) 760 px tek levha,
+  dersler 480 px. 800 px üstünde demo ve levha yan yana, dönüşümlü.
+- Yapışkan üst çubuk (56 px, gök rengi, bulanık): simge + "Floelings", Home · How to play · Support · Privacy, buz dil düğmesi (TR/EN).
+  620 px altında "Home" ve marka yazısı gizli.
 - Alt bilgi: "© 2026 Muhammed Ünal" · e-posta · How to play · Support · Privacy.
 - Sitede uzun tire (—) kullanılmaz (kullanıcının genel kuralı).
 
@@ -97,6 +113,8 @@ tools/build.py              site üretici
 
 ## Karar kaydı
 
+- **11 Ara 2026:** site oyunun tasarımına geçti, nasıl oynanır sayfası oyundaki ekranların aynısı oldu (kullanıcı kararı). Demolar video
+  değil canvas: her boyutta net, küçük, iki dilde yazılı. Kaldırıldı: beyaz/koyu sade görünüm, numaralı ders listesi, düz kartlar.
 - **11 Ara 2026:** site kuruldu (kullanıcı: "talkty-website gibi floelings-website"). İngilizce + Türkçe (kullanıcı kararı; oyun dünya
   geneline ve cihaz diline göre iki dilde), İngilizce kökte çünkü varsayılan dil İngilizce. Talkty'den farkı: sayfalar elle değil tek
   betikten üretilir (iki dil × dört sayfada üst çubuk/alt bilgi tekrarını önlemek için); kılavuz yerine "How to play". Reddedilen:
