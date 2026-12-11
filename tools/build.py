@@ -71,7 +71,7 @@ GUIDE = {
         "title": "How to play Floelings",
         "description": "The rules of Floelings: hop, collect chicks, mind the melt, aim for the middle and reach the next level.",
         "h1": "How to play",
-        "meta": "The same nine lessons you find in the game under Play › How to play.",
+        "meta": "The same nine lessons you find in the game with the How to play button.",
         "steps": [
             ("#ff9f2e", "Pull back, aim, let go", "Drag anywhere on the screen to pull back. The dotted line shows where you'll land. Pull farther to hop farther."),
             ("#8d9dae", "Collect the chicks", "Land on a floe with chicks and they hop into your basket. Each chick is worth 5 points, and every 4 chicks raise your multiplier."),
@@ -128,7 +128,7 @@ SUPPORT = {
         "faq": [
             ("Is Floelings free?", "Yes. The whole game is free, and the free part will never shrink. The free version shows one small ad, only on the Results screen after a game. There are no ads during play."),
             ("What does Pro do?", "Pro is a one-time purchase that removes the ad for good. The game itself is exactly the same with or without Pro: Pro gives no extra lives, points or advantage."),
-            ("How do I restore my Pro purchase?", "Open the Results screen after a game and tap Restore under the ad. Pro is also shared with your family if Family Sharing is on."),
+            ("How do I restore my Pro purchase?", "Open Scores (the trophy on the start screen), scroll to the bottom and tap Restore. Pro is also shared with your family if Family Sharing is on."),
             ("Do I need the internet?", "No. You can play completely offline. Game Center scores are sent when you are back online."),
             ("Which devices does it run on?", "iPhone and iPad with iOS 26 or iPadOS 26 or later."),
             ("My score doesn't show on the leaderboard.", "Make sure you are signed in to Game Center in iPhone Settings → Game Center. Your best score is sent again when you sign in."),
@@ -148,7 +148,7 @@ SUPPORT = {
         "faq": [
             ("Floelings ücretsiz mi?", "Evet. Oyunun tamamı ücretsiz ve ücretsiz kısım hiçbir zaman daralmaz. Ücretsiz sürümde yalnız oyun sonundaki Sonuç sayfasında küçük bir reklam var. Oyun sırasında reklam yok."),
             ("Pro ne işe yarar?", "Pro, reklamı kalıcı olarak kaldıran tek seferlik bir satın almadır. Oyun Pro'yla da Pro'suz da birebir aynıdır: Pro fazladan can, puan ya da avantaj vermez."),
-            ("Pro satın alımımı nasıl geri yüklerim?", "Bir oyun bitince açılan Sonuç sayfasında reklamın altındaki Geri yükle düğmesine dokun. Aile Paylaşımı açıksa Pro ailenle de paylaşılır."),
+            ("Pro satın alımımı nasıl geri yüklerim?", "Başlama ekranındaki kupa düğmesiyle Skorlar'ı aç, en alttaki Geri yükle'ye dokun. Aile Paylaşımı açıksa Pro ailenle de paylaşılır."),
             ("İnternet gerekiyor mu?", "Hayır. Oyunu tamamen internetsiz oynayabilirsin. Game Center skorları bağlantı gelince gönderilir."),
             ("Hangi cihazlarda çalışır?", "iOS 26 ya da iPadOS 26 veya üzeri iPhone ve iPad."),
             ("Skorum sıralamada görünmüyor.", "iPhone Ayarlar → Game Center'dan giriş yaptığından emin ol. Giriş yapınca en iyi skorun yeniden gönderilir."),
